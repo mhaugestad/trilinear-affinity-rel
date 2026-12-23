@@ -1,0 +1,39 @@
+seed: 42
+
+model:
+  encoder_name: distilbert-base-uncased
+  projection_dim: 128
+
+data:
+  dataset_name: null
+  train_split: train
+  val_split: validation
+  test_split: test
+  max_length: 512
+  batch_size: 8
+  num_workers: 0
+  relation_schema_path: data/relation_schema.json
+
+training:
+  learning_rate: 2.0e-5
+  weight_decay: 0.01
+  pos_weight: 1.0
+  threshold: 0.5
+
+trainer:
+  max_epochs: 10
+  accelerator: auto
+  devices: 1
+  gradient_clip_val: 1.0
+  log_every_n_steps: 10
+
+checkpoint:
+  dirpath: checkpoints
+  monitor: val_f1
+  mode: max
+  save_top_k: 1
+  save_last: true
+
+logging:
+  save_dir: logs
+  name: trilinear_affinity
