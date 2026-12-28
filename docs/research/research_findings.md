@@ -34,23 +34,18 @@ categories.
 This supports prioritising relation presence and false-positive reduction over label
 classification or span decoding in the current supervised baseline.
 
-Evidence: [error-analysis report](../../tasks/exp002_report.md).
 
 ### 5. Small threshold changes improve extraction only marginally
 
 The strict relation optimum was at threshold 0.55: 44.10% F1, compared with 43.74%
 at 0.50. The improvement was a 0.36 percentage-point absolute strict-F1 increase.
 
-Evidence: [threshold report](../../tasks/exp003_report.md).
 
 ### 6. Positive weighting can improve discrimination, but excessive weighting harms strict extraction
 
 A positive affinity weight of 5.0 improved pair AP and strict relation F1. A weight
 of 20.0 improved pair metrics further but strict relation F1 declined. Weight 5.0
 and learning rate `5e-5` were retained as the final supervised combination.
-
-Evidence: [weighting report](../../tasks/exp004_report.md),
-[capacity and learning-rate report](../../tasks/exp005_report.md).
 
 ### 7. Synthetic general relationship pretraining transfers better than rule-based pretraining in this repository
 
@@ -60,8 +55,6 @@ and 67.59% for the earlier supervised baseline.
 
 Both pretrained models accelerated early fine-tuning. This is supported on a single
 seed and one CoNLL-04 validation protocol.
-
-Evidence: [pretraining report](../../tasks/exp006_report.md).
 
 ### 8. Data diversity can improve separate semantic or structural properties
 

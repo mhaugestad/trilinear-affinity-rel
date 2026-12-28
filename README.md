@@ -119,7 +119,7 @@ Clone the repository and install its dependencies using the installation instruc
 from trilinear_affinity import RelationExtractor
 
 model = RelationExtractor.from_pretrained(
-    "YOUR_HF_NAMESPACE/trilinear-affinity-base"
+    "mhaugestad/trilinear-affinity-base"
 )
 ```
 
@@ -212,7 +212,7 @@ The general relationship pretrained model uses the synthetic dataset below, befo
 | Rule-based relationship dataset | 4,284 | 918 | 918 |
 | Synthetic relationship dataset with negatives | 41,652 | 5,210 | 5,218 |
 
-Hugging Face repositories (replace placeholders after publication):
+Hugging Face repositories:
 
 - [Pretrained model](https://huggingface.co/mhaugestad/trilinear-affinity-base)
 - [Synthetic dataset](https://huggingface.co/datasets/mhaugestad/relation-extraction-synthetic)

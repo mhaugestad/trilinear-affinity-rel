@@ -98,14 +98,6 @@ decoding.
 A threshold sweep showed that 0.55 maximised strict relation F1 at 44.10%, versus
 43.74% at threshold 0.50.
 
-Repository evidence:
-
-- [supervised baseline specification](../../tasks/exp004.md)
-- [relation-error report](../../tasks/exp002_report.md)
-- [threshold report](../../tasks/exp003_report.md)
-- [trilinear implementation](../../src/model.py)
-- [decoder](../../src/decoder.py)
-
 ## 7. Positive weighting and limited optimisation
 
 The positive-loss study compared positive affinity weights 5.0 and 20.0 against a
@@ -119,11 +111,6 @@ projection dimension. Learning rate `5e-5` reached 48.10% strict relation F1 at
 threshold 0.50. Projection dimension 256 improved pair AP and relaxed F1 but reached
 only 44.89% strict F1. The learning-rate configuration became the final supervised
 baseline.
-
-Repository evidence:
-
-- [weighting report](../../tasks/exp004_report.md)
-- [optimisation report](../../tasks/exp005_report.md)
 
 ## 8. General relationship pretraining
 
@@ -142,8 +129,3 @@ At threshold 0.50:
 
 Both pretrained runs improved early learning. Synthetic pretraining provided the
 strongest final strict and relaxed relation result.
-
-Repository evidence:
-
-- [data-pipeline report](../../tasks/pre001_report.md)
-- [pretraining report](../../tasks/exp006_report.md)
