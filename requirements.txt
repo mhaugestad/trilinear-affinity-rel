@@ -4,3 +4,6 @@ pytorch-lightning
 lightning
 pytest
 torchmetrics
+datasets
+safetensors
+huggingface_hub

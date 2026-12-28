@@ -14,7 +14,10 @@ class Collator:
     ) -> torch.Tensor:
 
         batch_size = len(examples)
-        num_relations = examples[0]["targets"].shape[0]
+        num_relations = max(
+            example["targets"].shape[0]
+            for example in examples
+        )
 
         max_tokens = max(
             example["targets"].shape[-1]
@@ -31,8 +34,9 @@ class Collator:
 
         for i, example in enumerate(examples):
             n = example["targets"].shape[-1]
+            m = example["targets"].shape[0]
 
-            targets[i, :, :n, :n] = example["targets"]
+            targets[i, :m, :n, :n] = example["targets"]
 
         return targets
 

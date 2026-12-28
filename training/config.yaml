@@ -5,14 +5,14 @@ model:
   projection_dim: 128
 
 data:
-  dataset_name: null
+  dataset_name: datasets/conll-04
+  relation_schema_path: training/schemas/conll04.json
   train_split: train
   val_split: validation
   test_split: test
   max_length: 512
-  batch_size: 8
+  batch_size: 16
   num_workers: 0
-  relation_schema_path: data/relation_schema.json
 
 training:
   learning_rate: 2.0e-5
@@ -21,7 +21,7 @@ training:
   threshold: 0.5
 
 trainer:
-  max_epochs: 10
+  max_epochs: 30
   accelerator: auto
   devices: 1
   gradient_clip_val: 1.0

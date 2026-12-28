@@ -93,3 +93,15 @@ def test_positive_weighting():
 
     assert torch.allclose(loss_a, expected_a)
     assert torch.allclose(loss_b, expected_b)
+
+
+def test_relation_padding_is_masked():
+    loss_fn = TrilinearAffinityLoss(pos_weight=1.0)
+    logits = torch.zeros(1, 3, 2, 2)
+    targets = torch.zeros_like(logits)
+    text_mask = torch.tensor([[True, True]])
+    relation_mask = torch.tensor([[True, True, False, False]])
+
+    loss = loss_fn(logits, targets, text_mask, relation_mask)
+
+    assert torch.allclose(loss, torch.tensor(math.log(2)))

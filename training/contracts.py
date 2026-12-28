@@ -11,6 +11,16 @@ class Relation(TypedDict):
     label: str
 
 
+class RelationPair(TypedDict):
+    subject: Span
+    object: Span
+
+
+class RelationQuery(TypedDict):
+    description: str
+    pairs: list[RelationPair]
+
+
 class Example(TypedDict):
     """
     example = {
@@ -41,6 +51,7 @@ class ProcessedExample(TypedDict):
     token_mask: torch.Tensor
     relation_mask: torch.Tensor
     targets: torch.Tensor
+    offsets: list[tuple[int, int]]
 
 class Batch(TypedDict):
     """

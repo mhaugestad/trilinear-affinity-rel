@@ -46,3 +46,42 @@ def test_collator_padding(preprocessor, collator, examples):
 
         assert not batch["targets"][i, :, n:, :].any()
         assert not batch["targets"][i, :, :, n:].any()
+
+
+def test_collator_variable_relation_dimensions(
+    preprocessor,
+    collator,
+):
+    example_a = {
+        "id": "1",
+        "text": "John works for Microsoft.",
+        "relations": [{
+            "description": "Person works for an organization",
+            "pairs": [{
+                "subject": {"start": 0, "end": 4},
+                "object": {"start": 15, "end": 24},
+            }],
+        }],
+    }
+    example_b = {
+        "id": "2",
+        "text": "John Smith.",
+        "relations": [
+            {
+                "description": "First query",
+                "pairs": [],
+            },
+            {
+                "description": "Second query",
+                "pairs": [],
+            },
+        ],
+    }
+
+    processed_a = preprocessor(example_a)
+    processed_b = preprocessor(example_b)
+    batch = collator([processed_a, processed_b])
+
+    assert batch["targets"].shape[1] == 2
+    assert batch["targets"][0, 1:].count_nonzero().item() == 0
+    assert batch["targets"][1].count_nonzero().item() == 0

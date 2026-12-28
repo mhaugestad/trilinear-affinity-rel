@@ -1,4 +1,5 @@
 import torch
+from training.preprocessor import adapt_conll04_example
 
 
 def test_preprocessor_masks(preprocessor, examples):
@@ -57,3 +58,61 @@ def test_negative_example(preprocessor, examples):
 
     assert targets.shape == (2, num_tokens, num_tokens)
     assert torch.count_nonzero(targets).item() == 0
+
+
+def test_dynamic_relation_queries(preprocessor, examples):
+    example = {
+        "id": "dynamic",
+        "text": "John works for Microsoft.",
+        "relations": [
+            {
+                "description": "Person works for an organization",
+                "pairs": [{
+                    "subject": {"start": 0, "end": 4},
+                    "object": {"start": 15, "end": 24},
+                }],
+            },
+            {
+                "description": "Entity is located in a place",
+                "pairs": [],
+            },
+        ],
+    }
+
+    processed = preprocessor(example)
+
+    assert processed["targets"].shape == (2, 5, 5)
+    assert processed["relation_mask"].sum().item() == 2
+    assert processed["targets"][0, 0, 3] == 1
+    assert processed["targets"][1].count_nonzero().item() == 0
+
+
+def test_conll_adapter_preserves_fixed_contract(tokenizer):
+    from training.preprocessor import Preprocessor
+
+    relation_schema = {
+        "Live_In": "A person lives in a location.",
+        "OrgBased_In": "An organization is based in a location.",
+        "Work_For": "A person works for an organization.",
+        "Located_In": "A location is located within another location.",
+        "Kill": "A person kills another person.",
+    }
+    example = {
+        "id": "1",
+        "text": "John works for Microsoft.",
+        "relations": [{
+            "subject": {"start": 0, "end": 4},
+            "object": {"start": 15, "end": 24},
+            "label": "Work_For",
+        }],
+    }
+
+    legacy = Preprocessor(tokenizer, relation_schema)(example)
+    adapted_example = adapt_conll04_example(example, relation_schema)
+    adapted = Preprocessor(tokenizer, relation_schema)(adapted_example)
+
+    assert torch.equal(legacy["input_ids"], adapted["input_ids"])
+    assert torch.equal(legacy["attention_mask"], adapted["attention_mask"])
+    assert torch.equal(legacy["token_mask"], adapted["token_mask"])
+    assert torch.equal(legacy["relation_mask"], adapted["relation_mask"])
+    assert torch.equal(legacy["targets"], adapted["targets"])

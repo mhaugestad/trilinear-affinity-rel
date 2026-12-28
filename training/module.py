@@ -51,6 +51,7 @@ class RelationExtractionModule(pl.LightningModule):
             logits,
             batch["targets"],
             text_mask,
+            batch["relation_mask"],
         )
 
         return loss, logits, text_mask
@@ -86,6 +87,7 @@ class RelationExtractionModule(pl.LightningModule):
             logits,
             batch["targets"],
             text_mask,
+            batch["relation_mask"],
         )
 
         self.val_metrics.update(predictions, labels)
@@ -111,6 +113,7 @@ class RelationExtractionModule(pl.LightningModule):
             logits,
             batch["targets"],
             text_mask,
+            batch["relation_mask"],
         )
 
         self.test_metrics.update(predictions, labels)

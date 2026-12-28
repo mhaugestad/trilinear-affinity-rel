@@ -16,6 +16,7 @@ class TrilinearAffinityLoss(nn.Module):
         logits: torch.Tensor,
         targets: torch.Tensor,
         text_mask: torch.Tensor,
+        relation_mask: torch.Tensor | None = None,
     ) -> torch.Tensor:
         """
         Compute the trilinear affinity loss.
@@ -36,6 +37,15 @@ class TrilinearAffinityLoss(nn.Module):
 
         loss_mask = pair_mask.unsqueeze(1)
         loss_mask = loss_mask.expand_as(logits)
+
+        if relation_mask is not None:
+            relation_counts = relation_mask.sum(dim=1)
+            relation_positions = torch.arange(
+                logits.shape[1],
+                device=logits.device,
+            ).unsqueeze(0)
+            valid_relations = relation_positions < relation_counts.unsqueeze(1)
+            loss_mask = loss_mask & valid_relations.unsqueeze(-1).unsqueeze(-1)
 
         cell_losses = self.bce(logits, targets.float())
         masked_losses = cell_losses * loss_mask
